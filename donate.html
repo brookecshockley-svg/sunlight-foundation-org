@@ -114,7 +114,7 @@
         text-transform: uppercase;
       }
 
-      h1, h2, h3, .eyebrow, .amount-card .tier, .amount-card .headline {
+      h1, h2, h3, .eyebrow {
         font-family: Phosphorus, Georgia, "Times New Roman", serif;
         font-weight: 400;
         text-wrap: balance;
@@ -156,7 +156,7 @@
         padding: 1.5rem 2rem 2rem;
       }
 
-      .selected-impact {
+      .gift-instructions {
         color: var(--sunlight-muted);
         line-height: 1.65;
       }
@@ -177,90 +177,6 @@
 
       .panel-section {
         padding: clamp(1.4rem, 3vw, 2.25rem);
-        border-bottom: 1px solid var(--sunlight-line);
-      }
-
-      .panel-section:last-child {
-        border-bottom: 0;
-      }
-
-      .amount-grid {
-        display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem;
-      }
-
-      .amount-card {
-        border: 1px solid var(--sunlight-line);
-        border-radius: 1.15rem;
-        background: #fff;
-        padding: 1rem;
-        text-align: left;
-        cursor: pointer;
-        min-height: 185px;
-        display: flex;
-        flex-direction: column;
-        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
-      }
-
-      .amount-card:hover,
-      .amount-card.active {
-        transform: translateY(-2px);
-        border-color: rgba(217, 154, 32, 0.68);
-        box-shadow: 0 16px 35px rgba(217, 154, 32, 0.18);
-      }
-
-      .amount-card .tier {
-        color: #865708;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-        font-size: 0.875rem;
-      }
-
-      .amount-card .amount {
-        margin: 0.6rem 0 0.4rem;
-        font-family: Georgia, "Times New Roman", serif;
-        font-size: 1.9rem;
-      }
-
-      .amount-card .headline {
-        margin: 0 0 0.55rem;
-        font-size: 1.125rem;
-      }
-
-      .amount-card .details {
-        margin: 0;
-        color: var(--sunlight-muted);
-        font-size: 0.94rem;
-        line-height: 1.55;
-      }
-
-      .custom-row {
-        margin-top: 1.2rem;
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 0.8rem;
-        align-items: end;
-      }
-
-      label {
-        display: block;
-        font-weight: 850;
-        margin-bottom: 0.45rem;
-      }
-
-      input, textarea {
-        width: 100%;
-        border: 1px solid rgba(42, 38, 34, 0.22);
-        border-radius: 0.85rem;
-        padding: 0.9rem 1rem;
-        font: inherit;
-        background: #fff;
-      }
-
-      textarea {
-        min-height: 92px;
-        resize: vertical;
       }
 
       .button {
@@ -332,18 +248,12 @@
         .hero, .payment-grid {
           grid-template-columns: 1fr;
         }
-        .amount-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
       }
 
       @media (max-width: 560px) {
-        .topbar-inner, .custom-row {
+        .topbar-inner {
           grid-template-columns: 1fr;
           display: grid;
-        }
-        .amount-grid {
-          grid-template-columns: 1fr;
         }
       }
     </style>
@@ -371,7 +281,7 @@
             <h2>Choose your gift amount</h2>
           </div>
           <div class="summary-body">
-            <p class="selected-impact">Select “Donate with PayPal” to enter the amount you’d like to give. Gifts of any size are welcome.</p>
+            <p class="gift-instructions">Select “Donate with PayPal” to enter the amount you’d like to give. Gifts of any size are welcome.</p>
             <a class="button" href="https://www.paypal.com/donate/?hosted_button_id=AENLSD43NLKP2" referrerpolicy="no-referrer">Donate with PayPal</a>
             <p class="note"><a href="#payment-options">See other ways to give</a>.</p>
           </div>
@@ -380,51 +290,6 @@
 
       <section class="content">
         <div class="panel">
-          <div class="panel-section">
-            <p class="eyebrow">Explore your impact</p>
-            <h2>What your gift can provide</h2>
-            <p class="note">Choose an amount to preview its impact. You’ll enter the amount again on PayPal.</p>
-            <div class="amount-grid" id="amountGrid">
-              <button class="amount-card" type="button" data-amount="25" data-label="$25 and under" data-impact="Helps provide personal hygiene items, feminine products, toiletries, and the basic necessities someone may need when they first walk through the door.">
-                <span class="tier">Bronze</span>
-                <strong class="amount">$25 and under</strong>
-                <span class="headline">Welcome-home essentials</span>
-                <span class="details">Hygiene items, feminine products, toiletries, and basic necessities.</span>
-              </button>
-              <button class="amount-card" type="button" data-amount="240" data-label="$240" data-impact="Funds one week of resident support, giving a resident breathing room as they focus on recovery, search for work, and begin building financial stability.">
-                <span class="tier">Silver</span>
-                <strong class="amount">$240</strong>
-                <span class="headline">One week of resident support</span>
-                <span class="details">A week of stability while someone focuses on recovery and next steps.</span>
-              </button>
-              <button class="amount-card" type="button" data-amount="480" data-label="$480" data-impact="Provides two weeks of resident support, helping someone stay grounded in a safe recovery environment while they take the next steps toward independence.">
-                <span class="tier">Gold</span>
-                <strong class="amount">$480</strong>
-                <span class="headline">Two weeks of stability</span>
-                <span class="details">Two weeks of support in a safe recovery environment.</span>
-              </button>
-              <button class="amount-card" type="button" data-amount="960" data-label="$960" data-impact="Covers four weeks of resident support, offering meaningful stability during the early stage of a new recovery journey.">
-                <span class="tier">Platinum</span>
-                <strong class="amount">$960</strong>
-                <span class="headline">Four weeks of a fresh start</span>
-                <span class="details">A month of meaningful support for a new recovery journey.</span>
-              </button>
-            </div>
-            <div class="custom-row">
-              <div>
-                <label for="customAmount">Custom amount</label>
-                <input id="customAmount" inputmode="decimal" placeholder="Enter another amount" />
-              </div>
-              <button class="button secondary" id="customAmountButton" type="button">Use custom amount</button>
-            </div>
-            <div role="status" aria-atomic="true">
-              <p class="selected-impact" id="giftPreview" hidden>
-                <strong id="selectedAmount"></strong>
-                <span id="selectedImpact"></span>
-              </p>
-            </div>
-          </div>
-
           <div class="panel-section">
             <p id="payment-options" class="eyebrow">Payment options</p>
             <h2>Ways to complete your gift</h2>
@@ -459,33 +324,5 @@
     <footer>
       <p>Sunlight Sober Living Foundation is a recognized 501(c)(3) nonprofit. Donations may be tax-deductible to the fullest extent allowed by law.</p>
     </footer>
-
-    <script>
-      const selectedAmount = document.getElementById('selectedAmount');
-      const selectedImpact = document.getElementById('selectedImpact');
-      const cards = Array.from(document.querySelectorAll('.amount-card'));
-      const customInput = document.getElementById('customAmount');
-      const customButton = document.getElementById('customAmountButton');
-
-      const setGift = (label, impact, activeCard = null) => {
-        document.getElementById('giftPreview').hidden = false;
-        selectedAmount.textContent = label;
-        selectedImpact.textContent = impact;
-        cards.forEach((card) => card.classList.toggle('active', card === activeCard));
-      };
-
-      cards.forEach((card) => {
-        card.addEventListener('click', () => {
-          setGift(card.dataset.label, card.dataset.impact, card);
-        });
-      });
-
-      customButton.addEventListener('click', () => {
-        const rawAmount = customInput.value.trim().replace(/^\$/, '');
-        if (!rawAmount) return;
-        const formatted = Number(rawAmount).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
-        setGift(formatted, 'A custom gift helps Sunlight Sober Living Foundation meet the most urgent needs for residents and the household.', null);
-      });
-    </script>
   </body>
 </html>
