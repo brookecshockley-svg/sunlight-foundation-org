@@ -66,7 +66,24 @@
         const openDonatePage = () => {
           window.location.href = '/donate.html';
         };
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        const updateScenery = () => {
+          const video = document.querySelector('video[src$="/hero-nature.mp4"]');
+          if (!video) return;
+          if (video.defaultPlaybackRate !== 0.5) video.defaultPlaybackRate = 0.5;
+          if (video.playbackRate !== 0.5) video.playbackRate = 0.5;
+          if (reducedMotion.matches) {
+            video.autoplay = false;
+            video.pause();
+          } else if (!video.autoplay) {
+            video.autoplay = true;
+            video.play().catch(() => {}); // The browser may block autoplay.
+          }
+        };
+        reducedMotion.addEventListener('change', updateScenery);
+
         const enhancePage = () => {
+          updateScenery();
           const missionSection = findSectionByHeading('Rooted in Faith, Guided by Compassion');
           const programsSection = findSectionByHeading('Pillars of Support');
           const leadershipSection = findSectionByHeading('Transparency & Leadership');
