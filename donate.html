@@ -370,14 +370,14 @@
         </div>
         <aside class="summary-card" aria-live="polite">
           <div class="summary-total">
-            <p>Selected gift</p>
-            <strong id="selectedAmount">$240</strong>
+            <p id="giftLabel" hidden>Selected gift</p>
+            <strong id="selectedAmount">Make a donation</strong>
           </div>
           <div class="summary-body">
-            <p class="eyebrow">Impact</p>
-            <p id="selectedImpact" class="selected-impact">Funds one week of resident support, giving a resident breathing room as they focus on recovery, search for work, and begin building financial stability.</p>
+            <p id="impactLabel" class="eyebrow" hidden>Impact</p>
+            <p id="selectedImpact" class="selected-impact">Select “Donate with PayPal” to enter the amount you’d like to give. Gifts of any size are welcome.</p>
             <a class="button" href="https://www.paypal.com/donate/?hosted_button_id=AENLSD43NLKP2" referrerpolicy="no-referrer">Donate with PayPal</a>
-            <p class="note">Enter your gift amount on PayPal. <a href="#payment-options">See other ways to give</a>.</p>
+            <p class="note"><span id="amountReminder" hidden>Enter your gift amount on PayPal. </span><a href="#payment-options">See other ways to give</a>.</p>
           </div>
         </aside>
       </section>
@@ -395,7 +395,7 @@
                 <span class="headline">Welcome-home essentials</span>
                 <span class="details">Hygiene items, feminine products, toiletries, and basic necessities.</span>
               </button>
-              <button class="amount-card active" type="button" data-amount="240" data-label="$240" data-impact="Funds one week of resident support, giving a resident breathing room as they focus on recovery, search for work, and begin building financial stability.">
+              <button class="amount-card" type="button" data-amount="240" data-label="$240" data-impact="Funds one week of resident support, giving a resident breathing room as they focus on recovery, search for work, and begin building financial stability.">
                 <span class="tier">Silver</span>
                 <strong class="amount">$240</strong>
                 <span class="headline">One week of resident support</span>
@@ -466,6 +466,9 @@
       const customButton = document.getElementById('customAmountButton');
 
       const setGift = (label, impact, activeCard = null) => {
+        document.getElementById('giftLabel').hidden = false;
+        document.getElementById('impactLabel').hidden = false;
+        document.getElementById('amountReminder').hidden = false;
         selectedAmount.textContent = label;
         selectedImpact.textContent = impact;
         cards.forEach((card) => card.classList.toggle('active', card === activeCard));
