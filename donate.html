@@ -269,7 +269,7 @@
         border: 0;
         border-radius: 999px;
         background: var(--sunlight-gold);
-        color: white;
+        color: var(--sunlight-ink);
         text-decoration: none;
         padding: 0.95rem 1.25rem;
         font-weight: 900;
@@ -286,7 +286,7 @@
 
       .payment-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1rem;
       }
 
@@ -376,8 +376,8 @@
           <div class="summary-body">
             <p class="eyebrow">Impact</p>
             <p id="selectedImpact" class="selected-impact">Funds one week of resident support, giving a resident breathing room as they focus on recovery, search for work, and begin building financial stability.</p>
-            <a class="button" href="#payment-options">See ways to give</a>
-            <p class="note">Online card payments are temporarily unavailable. Please do not send card or bank details by email.</p>
+            <a class="button" href="https://www.paypal.com/donate/?hosted_button_id=AENLSD43NLKP2" referrerpolicy="no-referrer">Donate with PayPal</a>
+            <p class="note">Enter your gift amount on PayPal. <a href="#payment-options">See other ways to give</a>.</p>
           </div>
         </aside>
       </section>
@@ -385,8 +385,9 @@
       <section class="content">
         <div class="panel">
           <div class="panel-section">
-            <p class="eyebrow">Choose an amount</p>
-            <h2>Donation options</h2>
+            <p class="eyebrow">Explore your impact</p>
+            <h2>What your gift can provide</h2>
+            <p class="note">Choose an amount to preview its impact. You’ll enter the amount again on PayPal.</p>
             <div class="amount-grid" id="amountGrid">
               <button class="amount-card" type="button" data-amount="25" data-label="$25 and under" data-impact="Helps provide personal hygiene items, feminine products, toiletries, and the basic necessities someone may need when they first walk through the door.">
                 <span class="tier">Bronze</span>
@@ -427,9 +428,14 @@
             <h2>Ways to complete your gift</h2>
             <div class="payment-grid">
               <article class="payment-option">
+                <h3>Online donation</h3>
+                <p>Enter your amount on PayPal and check that Sunlight Sober Living Foundation is the recipient before you give.</p>
+                <a class="button" href="https://www.paypal.com/donate/?hosted_button_id=AENLSD43NLKP2" referrerpolicy="no-referrer">Donate with PayPal</a>
+              </article>
+              <article class="payment-option">
                 <h3>Give by check</h3>
                 <p>Email the Foundation for mailing instructions and the name to put on your check.</p>
-                <a class="button" href="mailto:info@sunlight-foundation.org?subject=Donation%20by%20check">Ask about checks</a>
+                <a class="button secondary" href="mailto:info@sunlight-foundation.org?subject=Donation%20by%20check">Ask about checks</a>
               </article>
               <article class="payment-option">
                 <h3>Bank transfer / ACH</h3>
