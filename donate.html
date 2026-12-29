@@ -138,15 +138,11 @@
         border-bottom: 1px solid var(--sunlight-line);
       }
 
-      .summary-total p {
-        margin: 0 0 0.4rem;
-        font-weight: 800;
-      }
-
-      .summary-total strong {
-        display: block;
-        font-size: 2.6rem;
-        font-family: Georgia, "Times New Roman", serif;
+      .summary-total h2 {
+        margin: 0;
+        font-size: clamp(2rem, 4vw, 2.6rem);
+        line-height: 1.1;
+        text-wrap: balance;
       }
 
       .summary-body {
@@ -156,7 +152,6 @@
       .selected-impact {
         color: var(--sunlight-muted);
         line-height: 1.65;
-        min-height: 4.8rem;
       }
 
       .content {
@@ -344,9 +339,6 @@
         .amount-grid {
           grid-template-columns: 1fr;
         }
-        .summary-total strong {
-          font-size: 2rem;
-        }
       }
     </style>
   </head>
@@ -368,16 +360,14 @@
           <h1>Help someone begin again.</h1>
           <p class="lead">Your donation provides practical support for people in early recovery — from hygiene items and food to resident support that gives someone time to stabilize, find work, and build a stronger foundation.</p>
         </div>
-        <aside class="summary-card" aria-live="polite">
+        <aside class="summary-card">
           <div class="summary-total">
-            <p id="giftLabel" hidden>Selected gift</p>
-            <strong id="selectedAmount">Make a donation</strong>
+            <h2>Choose your gift amount</h2>
           </div>
           <div class="summary-body">
-            <p id="impactLabel" class="eyebrow" hidden>Impact</p>
-            <p id="selectedImpact" class="selected-impact">Select “Donate with PayPal” to enter the amount you’d like to give. Gifts of any size are welcome.</p>
+            <p class="selected-impact">Select “Donate with PayPal” to enter the amount you’d like to give. Gifts of any size are welcome.</p>
             <a class="button" href="https://www.paypal.com/donate/?hosted_button_id=AENLSD43NLKP2" referrerpolicy="no-referrer">Donate with PayPal</a>
-            <p class="note"><span id="amountReminder" hidden>Enter your gift amount on PayPal. </span><a href="#payment-options">See other ways to give</a>.</p>
+            <p class="note"><a href="#payment-options">See other ways to give</a>.</p>
           </div>
         </aside>
       </section>
@@ -420,6 +410,12 @@
                 <input id="customAmount" inputmode="decimal" placeholder="Enter another amount" />
               </div>
               <button class="button secondary" id="customAmountButton" type="button">Use custom amount</button>
+            </div>
+            <div role="status" aria-atomic="true">
+              <p class="selected-impact" id="giftPreview" hidden>
+                <strong id="selectedAmount"></strong>
+                <span id="selectedImpact"></span>
+              </p>
             </div>
           </div>
 
@@ -466,9 +462,7 @@
       const customButton = document.getElementById('customAmountButton');
 
       const setGift = (label, impact, activeCard = null) => {
-        document.getElementById('giftLabel').hidden = false;
-        document.getElementById('impactLabel').hidden = false;
-        document.getElementById('amountReminder').hidden = false;
+        document.getElementById('giftPreview').hidden = false;
         selectedAmount.textContent = label;
         selectedImpact.textContent = impact;
         cards.forEach((card) => card.classList.toggle('active', card === activeCard));
