@@ -11,7 +11,7 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://sunlight-foundation.org/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/assets/index-BUcskFN9.js?v=10"></script>
+    <script type="module" crossorigin src="/assets/index-BUcskFN9.js?v=11"></script>
     <link rel="stylesheet" crossorigin href="/assets/index-LwtT0N5F.css">
     <link rel="preload" href="/assets/fonts/phosphorus-sulphide.ttf" as="font" type="font/ttf" crossorigin>
     <style>
@@ -31,6 +31,21 @@
         max-width: 10.5em;
         margin-inline: auto;
         text-wrap: balance;
+      }
+
+      .tree-scenery {
+        background: #59472f url("/assets/hero-trees.jpg") center / cover no-repeat;
+      }
+
+      .tree-scenery video {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .tree-scenery video.is-playing {
+          opacity: 1;
+        }
       }
     </style>
   </head>
@@ -66,25 +81,48 @@
         const openDonatePage = () => {
           window.location.href = '/donate.html';
         };
-        const scenerySpeed = 0.6;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-        const updateScenery = () => {
-          const video = document.querySelector('video[src$="/hero-nature.mp4"]');
-          if (!video) return;
-          if (video.defaultPlaybackRate !== scenerySpeed) video.defaultPlaybackRate = scenerySpeed;
-          if (video.playbackRate !== scenerySpeed) video.playbackRate = scenerySpeed;
-          if (reducedMotion.matches) {
-            video.autoplay = false;
-            video.pause();
-          } else if (!video.autoplay) {
-            video.autoplay = true;
-            video.play().catch(() => {}); // The browser may block autoplay.
+        let scenery;
+        const playScenery = () => {
+          if (!scenery || document.hidden || reducedMotion.matches) return;
+          scenery.play().catch(() => {
+            // Keep the still frame when the browser requires a user gesture.
+          });
+        };
+        const syncScenery = () => {
+          if (!scenery) return;
+          if (reducedMotion.matches || document.hidden) {
+            scenery.pause();
+          } else {
+            playScenery();
           }
         };
-        reducedMotion.addEventListener('change', updateScenery);
+        const setupScenery = () => {
+          const video = document.querySelector('.tree-scenery video');
+          if (!video || video === scenery) return;
+          scenery = video;
+          video.muted = true;
+          video.defaultMuted = true;
+          video.playsInline = true;
+          video.defaultPlaybackRate = 0.6;
+          video.playbackRate = video.defaultPlaybackRate;
+          video.addEventListener('playing', () => {
+            if (!video.paused) video.classList.add('is-playing');
+          });
+          for (const event of ['pause', 'error', 'emptied']) {
+            video.addEventListener(event, () => video.classList.remove('is-playing'));
+          }
+          syncScenery();
+        };
+        reducedMotion.addEventListener('change', syncScenery);
+        document.addEventListener('visibilitychange', syncScenery);
+        window.addEventListener('pageshow', syncScenery);
+        document.addEventListener('click', () => {
+          if (scenery?.paused && scenery.getBoundingClientRect().bottom > 0) playScenery();
+        }, true);
 
         const enhancePage = () => {
-          updateScenery();
+          setupScenery();
           const missionSection = findSectionByHeading('Rooted in Faith, Guided by Compassion');
           const programsSection = findSectionByHeading('Pillars of Support');
           const leadershipSection = findSectionByHeading('Transparency & Leadership');
