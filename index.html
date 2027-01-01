@@ -66,12 +66,13 @@
         const openDonatePage = () => {
           window.location.href = '/donate.html';
         };
+        const scenerySpeed = 0.6;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const updateScenery = () => {
           const video = document.querySelector('video[src$="/hero-nature.mp4"]');
           if (!video) return;
-          if (video.defaultPlaybackRate !== 0.5) video.defaultPlaybackRate = 0.5;
-          if (video.playbackRate !== 0.5) video.playbackRate = 0.5;
+          if (video.defaultPlaybackRate !== scenerySpeed) video.defaultPlaybackRate = scenerySpeed;
+          if (video.playbackRate !== scenerySpeed) video.playbackRate = scenerySpeed;
           if (reducedMotion.matches) {
             video.autoplay = false;
             video.pause();
